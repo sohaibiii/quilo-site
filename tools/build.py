@@ -2,12 +2,15 @@
 # support email. Run from the repo root: python3 tools/build.py
 import pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-EMAIL = "topsol.org@gmail.com"  # the support address shown on every page
+EMAIL = "hello@aichatformac.com"  # the support address shown on every page
+# Trader details for the Terms page (Google Play / EU Digital Services Act). Must match Play Console.
+TRADER_ADDRESS = "ADDRESS NEEDED BEFORE PUBLISHING"
+TRADER_PHONE = "PHONE NEEDED BEFORE PUBLISHING"
 pages = {
   "index.html": ("", "Quilo: AI Chatbot Assistant", "Ask anything, snap a photo, summarize a PDF or create an image. Quilo picks the right AI for every question.", "home"),
   "support/index.html": ("../", "Support · Quilo", "Get help with Quilo: subscriptions, restoring purchases, privacy and contact.", "support"),
   "privacy/index.html": ("../", "Privacy Policy · Quilo", "How Quilo handles your data.", "privacy"),
-  "terms/index.html": ("../", "Terms of Use · Quilo", "The terms for using Quilo and Quilo Pro.", "terms"),
+  "terms/index.html": ("../", "Terms of Use · Quilo", "The terms for using Quilo, Quilo Pro and credits on iPhone, Mac, Android and the web, including trader details.", "terms"),
 }
 def nav(p, cur):
     def a(href, label, key, cls=""):
@@ -47,7 +50,7 @@ for path, (p, title, desc, key) in pages.items():
 </body>
 </html>
 '''
-    html = html.replace("{{EMAIL}}", EMAIL)
+    html = html.replace("{{EMAIL}}", EMAIL).replace("{{TRADER_ADDRESS}}", TRADER_ADDRESS).replace("{{TRADER_PHONE}}", TRADER_PHONE)
     out = root / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)
